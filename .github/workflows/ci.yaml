@@ -18,18 +18,17 @@ jobs:
   flake-checker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check Nix flake health
         uses: DeterminateSystems/flake-checker-action@main
         with:
           fail-mode: true
-          send-report: true
           flake-lock-path: ./flake.lock
 
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: cachix/install-nix-action@v31
       - name: Format (alejandra)
         run: nix run nixpkgs#alejandra -- --check .
@@ -43,7 +42,7 @@ jobs:
   eval:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: cachix/install-nix-action@v31
       # Evaluating (not building) catches option errors, removed options and
       # typos in seconds, without needing to download the whole closure.
