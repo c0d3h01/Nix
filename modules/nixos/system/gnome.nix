@@ -15,27 +15,29 @@ in {
   };
 
   config = mkIf config.services.gnomeDesktop.enable {
-    services.desktopManager.gnome.enable = true;
-    services.displayManager = {
-      gdm.enable = true;
-      gdm.wayland = true;
-      defaultSession = "gnome";
-    };
+    services = {
+      desktopManager.gnome.enable = true;
+      displayManager = {
+        gdm.enable = true;
+        gdm.wayland = true;
+        defaultSession = "gnome";
+      };
 
-    services.gnome = {
-      # Disable file indexing
-      localsearch.enable = mkForce false;
-      tinysparql.enable = mkForce false;
-      # Disable online accounts
-      gnome-online-accounts.enable = mkForce false;
-      # Disable initial setup wizard
-      gnome-initial-setup.enable = mkForce false;
-      # Disable browser connector
-      gnome-browser-connector.enable = mkForce false;
-      # Disable GNOME Software
-      gnome-software.enable = mkForce false;
-      # Disable remote desktop
-      gnome-remote-desktop.enable = mkForce false;
+      gnome = {
+        # Disable file indexing
+        localsearch.enable = mkForce false;
+        tinysparql.enable = mkForce false;
+        # Disable online accounts
+        gnome-online-accounts.enable = mkForce false;
+        # Disable initial setup wizard
+        gnome-initial-setup.enable = mkForce false;
+        # Disable browser connector
+        gnome-browser-connector.enable = mkForce false;
+        # Disable GNOME Software
+        gnome-software.enable = mkForce false;
+        # Disable remote desktop
+        gnome-remote-desktop.enable = mkForce false;
+      };
     };
 
     programs.kdeconnect = {

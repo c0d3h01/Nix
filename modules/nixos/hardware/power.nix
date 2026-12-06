@@ -1,9 +1,4 @@
-{
-  lib,
-  pkgs,
-  config,
-  ...
-}: {
+_: {
   # Use schedutil governor for dynamic frequency scaling
   # powerManagement.cpuFreqGovernor = "schedutil";
 

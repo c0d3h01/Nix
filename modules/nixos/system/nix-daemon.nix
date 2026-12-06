@@ -1,20 +1,20 @@
-{
-  lib,
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   nix = {
     # nix alternative - modern nix version.
     # package = pkgs.lixPackageSets.stable.lix;
 
     # automatic garbage cleaner, scheduled.
-    gc.automatic = true;
-    gc.dates = "weekly";
-    gc.options = "--delete-older-than 30d";
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
+    };
 
     # auto optimization, scheduled.
-    optimise.automatic = true;
-    optimise.dates = "Sun 04:00";
+    optimise = {
+      automatic = true;
+      dates = ["Sun 04:00"];
+    };
 
     # global nix settings.
     settings = {

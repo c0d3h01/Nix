@@ -1,11 +1,9 @@
 {
-  config,
   lib,
   modulesPath,
   ...
 }: let
-  inherit (lib) mkDefault mkIf mkMerge;
-
+  inherit (lib) mkDefault;
 in {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")

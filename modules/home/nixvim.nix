@@ -16,9 +16,11 @@
     neo-tree = {
       enable = true;
       settings = {
-        filesystem.filtered_items.visible = true;
-        filesystem.filtered_items.hide_dotfiles = false;
-        filesystem.filtered_items.hide_hidden = false;
+        filesystem.filtered_items = {
+          visible = true;
+          hide_dotfiles = false;
+          hide_hidden = false;
+        };
       };
     };
 

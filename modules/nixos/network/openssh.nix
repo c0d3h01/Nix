@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}: let
+_: let
   userName = "anon";
   secretName = "ssh_auth_keys_${userName}";
 in {

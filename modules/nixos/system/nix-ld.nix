@@ -31,7 +31,7 @@ in {
       zlib
       zstd
     ]
-    ++ optionals (config.hardware.graphics.enable) [
+    ++ optionals config.hardware.graphics.enable [
       pipewire
       cups
       libxkbcommon

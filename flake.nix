@@ -39,7 +39,7 @@
       import nixpkgs {
         inherit system;
         config.allowUnfree = true;
-        overlays = [ ];
+        overlays = [];
       };
   in
     flake-utils.lib.eachDefaultSystem (system: let

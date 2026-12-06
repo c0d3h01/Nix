@@ -1,6 +1,5 @@
 {lib, ...}: let
   inherit (lib) mkForce;
-
 in {
   # Disable documentation pages to save disk space and reduce clutter.
   documentation = {

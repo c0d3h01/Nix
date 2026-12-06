@@ -1,4 +1,4 @@
-{config, ...}: {
+_: {
   home = {
     username = "c0d3h01";
     homeDirectory = "/home/c0d3h01";
