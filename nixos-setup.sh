@@ -3,21 +3,26 @@
 set -euxo pipefail
 shopt -s inherit_errexit 2>/dev/null || true
 
+[[ $# -ne 2 ]] && { echo "usage: $0 <disk> <install|rescue>" >&2; exit 1; }
+
 DISK="$1"
 MODE="$2"
+# Must match swapDevices in modules/nixos/system/filesystem.nix so the
+# installed system reuses this file instead of creating a second one.
+SWAPFILE="/mnt/swapfile"
+SWAP_MIB=8192
 BOOT_PART=""
 ROOT_PART=""
 MOUNTED=0
 
 cleanup() {
   [[ $MOUNTED -eq 1 ]] || return 0
-  swapoff /mnt/var/swapfile 2>/dev/null || true
+  swapoff "$SWAPFILE" 2>/dev/null || true
   umount -R /mnt 2>/dev/null || true
 }
 trap cleanup EXIT
 
 [[ $EUID -ne 0 ]]        && { echo "must be root" >&2; exit 1; }
-[[ $# -ne 2 ]]            && { echo "usage: $0 <disk> <install|rescue>" >&2; exit 1; }
 [[ ! -b "$DISK" ]]        && { echo "not a block device: $DISK" >&2; exit 1; }
 [[ "$MODE" != "install" && "$MODE" != "rescue" ]] && { echo "mode must be install or rescue" >&2; exit 1; }
 
@@ -77,16 +82,16 @@ if [[ "$MODE" == "install" ]]; then
 
   mount_subvolumes
 
-  if btrfs filesystem mkswapfile --size 7G /mnt/var/swapfile 2>/dev/null; then
+  if btrfs filesystem mkswapfile --size "${SWAP_MIB}M" "$SWAPFILE" 2>/dev/null; then
     :
   else
-    truncate -s 0 /mnt/var/swapfile
-    chattr +C /mnt/var/swapfile 2>/dev/null || true
-    dd if=/dev/zero of=/mnt/var/swapfile bs=1M count=7168 status=progress
-    mkswap /mnt/var/swapfile
+    truncate -s 0 "$SWAPFILE"
+    chattr +C "$SWAPFILE" 2>/dev/null || true
+    dd if=/dev/zero of="$SWAPFILE" bs=1M count="$SWAP_MIB" status=progress
+    mkswap "$SWAPFILE"
   fi
-  chmod 600 /mnt/var/swapfile
-  swapon /mnt/var/swapfile || true
+  chmod 600 "$SWAPFILE"
+  swapon "$SWAPFILE" || true
 
   nixos-generate-config --root /mnt
 
@@ -104,6 +109,6 @@ else
   done
 
   mount_subvolumes
-  swapon /mnt/var/swapfile 2>/dev/null || true
+  swapon "$SWAPFILE" 2>/dev/null || true
   nixos-enter
 fi

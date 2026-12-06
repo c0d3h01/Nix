@@ -1,36 +1,40 @@
 HOST ?= nixos
 DISK ?= /dev/nvme0n1
-USER ?= $(shell whoami)
 
 MAKEFLAGS += --no-print-directory
 NIX_FLAGS := --extra-experimental-features "nix-command flakes"
 
-.PHONY: help rebuild home install-disko install-nixos check fmt clean
+.PHONY: help rebuild home install rescue install-nixos check lint fmt clean
 
 help:
 	@echo "Usage: make <target> [HOST=<host>]"
-	@echo "Defaults: HOST=$(HOST), USER=$(USER), DISK=$(DISK)"
-	@echo "Targets: rebuild, home, install-disko, install-nixos, check, fmt, clean"
+	@echo "Defaults: HOST=$(HOST), DISK=$(DISK)"
+	@echo "Targets: rebuild, home, install, rescue, install-nixos, check, lint, fmt, clean"
 
 rebuild:
 	sudo nixos-rebuild switch --flake ".#$(HOST)"
 
 home:
-	home-manager $(NIX_FLAGS) switch --flake ".#$(USER)@$(HOST)"
+	home-manager switch --flake ".#$(HOST)"
 
-install-disko:
-	sudo nix --experimental-features "nix-command flakes" run \
-		github:nix-community/disko/latest -- \
-		--mode destroy,format,mount \
-		--yes-wipe-all-disks \
-		--flake "github:c0d3h01/Nix#$(HOST)"
-	sudo nixos-install --flake "github:c0d3h01/Nix#$(HOST)" --no-root-passwd
+# Partition, format and install onto $(DISK) (asks for confirmation).
+install:
+	sudo bash ./nixos-setup.sh "$(DISK)" install
+
+# Mount an existing install from $(DISK) and chroot into it.
+rescue:
+	sudo bash ./nixos-setup.sh "$(DISK)" rescue
 
 install-nixos:
 	sudo nixos-install --flake ".#$(HOST)" --no-root-passwd
 
 check:
 	nix $(NIX_FLAGS) flake check --all-systems
+
+lint:
+	nix $(NIX_FLAGS) run nixpkgs#alejandra -- --check .
+	nix $(NIX_FLAGS) run nixpkgs#statix -- check .
+	nix $(NIX_FLAGS) run nixpkgs#deadnix -- --fail .
 
 fmt:
 	nix $(NIX_FLAGS) fmt .
