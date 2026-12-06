@@ -1,10 +1,9 @@
 {
   lib,
   pkgs,
-  config,
   ...
 }: let
-  inherit (lib) mkIf mkForce concatStringsSep;
+  inherit (lib) mkForce concatStringsSep;
 
   avoid = concatStringsSep "|" [
     "gnome-shell"
@@ -40,7 +39,6 @@
     "nix"
     "npm"
     "node"
-    "pipewire(.*)"
     "discord"
     "slack"
     "spotify"
@@ -58,12 +56,14 @@ in {
       freeMemThreshold = 5;
       freeMemKillThreshold = 2;
 
+      # The module shell-escapes each element, so pass bare regexes: wrapping
+      # them in extra quotes makes earlyoom match a literal "'" and never fire.
       extraArgs = [
         "-g"
         "--avoid"
-        "'^(${avoid})$'"
+        "^(${avoid})$"
         "--prefer"
-        "'^(${prefer})$'"
+        "^(${prefer})$"
       ];
 
       # Keep a minimal kill record until this is wired into the journal.
