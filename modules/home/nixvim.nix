@@ -7,30 +7,32 @@
 
   programs.nixvim = {
     enable = true;
+    # nixvim follows our nixpkgs input (see flake.nix); say so explicitly.
+    nixpkgs.source = inputs.nixpkgs;
     defaultEditor = true;
     viAlias = true;
     vimAlias = true;
     waylandSupport = true;
     colorschemes.gruvbox.enable = true;
 
-    neo-tree = {
-      enable = true;
-      settings = {
-        filesystem.filtered_items = {
+    plugins = {
+      lualine.enable = true;
+
+      neo-tree = {
+        enable = true;
+        settings.filesystem.filtered_items = {
           visible = true;
           hide_dotfiles = false;
           hide_hidden = false;
         };
       };
-    };
-
-    plugins = {
-      lualine.enable = true;
 
       treesitter = {
         enable = true;
-        highlight.enable = true;
-        indent.enable = true;
+        settings = {
+          highlight.enable = true;
+          indent.enable = true;
+        };
 
         grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
           bash
@@ -50,53 +52,57 @@
         ];
       };
 
-      servers = {
-        rust_analyzer.enable = false;
+      lsp = {
+        enable = true;
+        servers = {
+          # rust-analyzer is managed by rustaceanvim below.
+          rust_analyzer.enable = false;
 
-        gopls = {
-          enable = true;
-          settings = {
-            analyses = {
-              unusedparams = true;
-              shadow = true;
+          gopls = {
+            enable = true;
+            settings = {
+              analyses = {
+                unusedparams = true;
+                shadow = true;
+              };
+              staticcheck = true;
+              gofumpt = true;
             };
-            staticcheck = true;
-            gofumpt = true;
           };
-        };
 
-        nil_ls = {
-          enable = true;
-          settings.nix = {
-            flake.autoArchive = false;
-            maxMemoryMB = 512;
+          nil_ls = {
+            enable = true;
+            settings.nix = {
+              flake.autoArchive = false;
+              maxMemoryMB = 512;
+            };
           };
-        };
 
-        lua_ls = {
-          enable = true;
-          settings.Lua = {
-            diagnostics.globals = ["vim"];
-            workspace.checkThirdParty = false;
+          lua_ls = {
+            enable = true;
+            settings.Lua = {
+              diagnostics.globals = ["vim"];
+              workspace.checkThirdParty = false;
+            };
           };
-        };
 
-        rustaceanvim = {
-          enable = true;
-          settings.server.settings = {
-            cargo.allFeatures = true;
-            checkOnSave = true;
-            check.command = "clippy";
-          };
+          bashls.enable = true;
+          taplo.enable = true;
         };
+      };
 
-        nvim-autopairs = {
-          enable = true;
-          settings.check_ts = true;
+      rustaceanvim = {
+        enable = true;
+        settings.server.default_settings.rust-analyzer = {
+          cargo.allFeatures = true;
+          checkOnSave = true;
+          check.command = "clippy";
         };
+      };
 
-        bashls.enable = true;
-        taplo.enable = true;
+      nvim-autopairs = {
+        enable = true;
+        settings.check_ts = true;
       };
     };
   };
