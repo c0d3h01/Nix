@@ -19,7 +19,6 @@ in {
       desktopManager.gnome.enable = true;
       displayManager = {
         gdm.enable = true;
-        gdm.wayland = true;
         defaultSession = "gnome";
       };
 
@@ -62,7 +61,6 @@ in {
       gnome-user-docs
       decibels # Music player
       gnome-music
-      gnome-photos
       geary # Email client
       gnome-font-viewer
       gnome-usage

@@ -3,7 +3,7 @@
     # GUI
     vscode-fhs
     github-desktop
-    libreoffice-still
+    libreoffice
     qbittorrent-enhanced
 
     # Cli

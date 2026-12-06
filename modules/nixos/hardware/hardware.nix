@@ -28,7 +28,6 @@ in {
 
   boot = {
     initrd = {
-      verbose = false;
       compressor = "zstd";
       compressorArgs = ["-19" "-T0"];
 

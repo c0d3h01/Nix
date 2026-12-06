@@ -4,8 +4,6 @@
     enableZshIntegration = true;
     enableBashIntegration = true;
     defaultCommand = "fd --type f --hidden --follow --exclude .git";
-    fileWidgetCommand = "fd --type f --hidden --follow --exclude .git";
-    changeDirWidgetCommand = "fd --type d --hidden --follow --exclude .git";
 
     defaultOptions = [
       "--preview-window=right:55%:wrap:border-sharp"
@@ -24,12 +22,18 @@
       "--color=marker:#fb4934,fg+:#ebdbb2,prompt:#fb4934,hl+:#fb4934"
     ];
 
-    fileWidgetOptions = [
-      "--preview='${pkgs.bat}/bin/bat --color=always --style=numbers --line-range=:500 {} 2>/dev/null || cat {}'"
-    ];
+    fileWidget = {
+      command = "fd --type f --hidden --follow --exclude .git";
+      options = [
+        "--preview='${pkgs.bat}/bin/bat --color=always --style=numbers --line-range=:500 {} 2>/dev/null || cat {}'"
+      ];
+    };
 
-    changeDirWidgetOptions = [
-      "--preview='${pkgs.eza}/bin/eza --tree --color=always --icons --level=2 {} 2>/dev/null'"
-    ];
+    changeDirWidget = {
+      command = "fd --type d --hidden --follow --exclude .git";
+      options = [
+        "--preview='${pkgs.eza}/bin/eza --tree --color=always --icons --level=2 {} 2>/dev/null'"
+      ];
+    };
   };
 }

@@ -17,7 +17,7 @@
     # Disable bpf() JIT (to eliminate spray attacks)
     # if we decide to use the scx scheduler, we cannot disable bpf_jit
     # <https://github.com/isabelroses/dotfiles/issues/591>
-    "net.core.bpf_jit_enable" = config.services.scx.enable;
+    "net.core.bpf_jit_enable" = config.services.scx-loader.enable;
 
     # Disable ftrace debugging
     "kernel.ftrace_enabled" = false;

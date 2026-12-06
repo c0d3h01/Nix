@@ -1,7 +1,7 @@
-{pkgs, ...}: {
-  services.scx = {
+{
+  # sched_ext scheduler, managed by scx-loader (switch at runtime with `scxctl`).
+  services.scx-loader = {
     enable = false;
-    package = pkgs.scx.rustscheds;
-    scheduler = "scx_beerland";
+    config.default_sched = "scx_beerland";
   };
 }
